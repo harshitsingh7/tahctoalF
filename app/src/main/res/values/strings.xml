@@ -1,0 +1,107 @@
+<resources>
+    <string name="app_name">FloatChat</string>
+    <string name="tagline">Transparent floating AI screen assistant</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_chat">Chat</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Home -->
+    <string name="hero_title">Ask Gemini over any app</string>
+    <string name="hero_subtitle">A visible, user-controlled floating tab with live screen context and smart suggestions.</string>
+    <string name="launch_overlay">Start Floating Overlay</string>
+    <string name="stop_overlay">Stop Floating Overlay</string>
+    <string name="grant_overlay_first">Enable Overlay Permission</string>
+    <string name="open_chat">Open Chat</string>
+    <string name="permissions_section_title">Setup &amp; Permissions</string>
+    <string name="status_active">Active</string>
+    <string name="status_inactive">Off</string>
+    <string name="status_granted">Granted</string>
+    <string name="status_needed">Needed</string>
+    <string name="perm_overlay_title">Display over other apps</string>
+    <string name="perm_overlay_desc">Lets FloatChat show the draggable floating tab, chat bar, and overlay chat panel.</string>
+    <string name="perm_notif_title">Foreground notifications</string>
+    <string name="perm_notif_desc">Keeps a visible status bar indicator whenever the overlay or screen reader is running.</string>
+    <string name="perm_screen_title">Live screen reading</string>
+    <string name="perm_screen_desc">Optional one-session consent using Android MediaProjection. Protected screens remain private.</string>
+    <string name="grant_button">Allow</string>
+    <string name="capture_now_button">Read Screen</string>
+    <string name="stop_capture_button">Stop</string>
+    <string name="transparency_title">Transparent by design</string>
+    <string name="transparency_body">FloatChat uses standard Android overlays and foreground notifications so its activity is always visible to you and the OS. It respects FLAG_SECURE and includes no anti-detection or stealth features.</string>
+    <string name="overlay_preview_title">Try the floating bar</string>
+    <string name="overlay_preview_desc">Preview how the floating tab expands into a chat bar and full overlay panel.</string>
+    <string name="preview_tab">Tab</string>
+    <string name="preview_bar">Chat bar</string>
+    <string name="preview_panel">Overlay panel</string>
+
+    <!-- Chat -->
+    <string name="chat_title">Gemini Assistant</string>
+    <string name="chat_input_hint">Ask anything or search…</string>
+    <string name="chat_send_desc">Send message</string>
+    <string name="chat_pick_image_desc">Attach image from gallery</string>
+    <string name="chat_upload_file_desc">Upload a file</string>
+    <string name="chat_read_screen_desc">Read live screen</string>
+    <string name="chat_clear_desc">Clear conversation</string>
+    <string name="chat_empty_title">Ready when you are</string>
+    <string name="chat_empty_subtitle">Ask a question, upload a file or screenshot, or tap Read Screen to analyze your display.</string>
+    <string name="chat_screen_attached">Screen attached</string>
+    <string name="chat_image_attached">Image attached</string>
+    <string name="chat_file_too_large">File is too large. Please upload a file smaller than 18 MB.</string>
+    <string name="chat_file_read_error">Could not read the selected file. Please try another file.</string>
+    <string name="chat_file_unsupported">This file type is not supported yet. Try PDF, text, code, CSV, JSON, image, or audio.</string>
+    <string name="chat_remove_file_desc">Remove attached file</string>
+    <string name="chat_thinking">Thinking…</string>
+    <string name="chat_retry">Retry</string>
+    <string name="chat_smart_suggestions">Smart suggestions</string>
+    <string name="chat_remove_attachment_desc">Remove attached image</string>
+    <string name="screen_capture_active_banner">Live screen reading active</string>
+    <string name="screen_capture_blocked_notice">This frame looked blank or protected (FLAG_SECURE). Please try another screen or pick an image.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_overlay_section">Floating Overlay</string>
+    <string name="settings_default_mode">Launch mode</string>
+    <string name="settings_mode_tab">Floating tab</string>
+    <string name="settings_mode_bar">Expanded chat bar</string>
+    <string name="settings_dock_side">Preferred edge</string>
+    <string name="settings_dock_right">Right edge</string>
+    <string name="settings_dock_left">Left edge</string>
+    <string name="settings_opacity">Panel opacity</string>
+    <string name="settings_ai_section">AI &amp; Context</string>
+    <string name="settings_auto_suggestions">Smart reply suggestions</string>
+    <string name="settings_auto_suggestions_desc">Generate quick follow-up chips powered by Gemini after replies.</string>
+    <string name="settings_appearance_section">Appearance</string>
+    <string name="settings_theme">App theme</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_actions_section">Session &amp; System</string>
+    <string name="settings_clear_chat">Clear conversation history</string>
+    <string name="settings_open_overlay_settings">System overlay settings</string>
+    <string name="settings_about_distribution">About APK &amp; Web Install</string>
+    <string name="settings_about_distribution_desc">FloatChat is a native Android app so it can render system overlays and read the screen with your consent. Web PWA browsers cannot grant Android overlay permissions.</string>
+
+    <!-- Foreground Notifications -->
+    <string name="notif_channel_name">FloatChat Overlay &amp; Screen Reading</string>
+    <string name="notif_channel_desc">Visible status indicator while the floating assistant or screen capture is active.</string>
+    <string name="notif_title_overlay">FloatChat overlay is active</string>
+    <string name="notif_text_overlay">Tap to open the app or use actions to stop the floating tab.</string>
+    <string name="notif_title_capturing">FloatChat — Screen reading active</string>
+    <string name="notif_text_capturing">Live screen sharing is enabled for your requests. Tap Stop anytime.</string>
+    <string name="notif_action_stop_capture">Stop Reading</string>
+    <string name="notif_action_stop_overlay">Close Overlay</string>
+
+    <!-- Overlay Service UI -->
+    <string name="overlay_tab_cd">Open FloatChat bar</string>
+    <string name="overlay_search_hint">Ask Gemini…</string>
+    <string name="overlay_read_screen_cd">Read live screen</string>
+    <string name="overlay_send_cd">Send question</string>
+    <string name="overlay_expand_cd">Expand chat overlay</string>
+    <string name="overlay_collapse_cd">Minimize to chat bar</string>
+    <string name="overlay_close_cd">Close floating overlay</string>
+    <string name="overlay_screen_live">Screen live</string>
+    <string name="overlay_screen_off">Tap eye to read screen</string>
+    <string name="overlay_empty_prompt">Ask anything or tap Read Screen for instant context and smart suggestions.</string>
+</resources>
