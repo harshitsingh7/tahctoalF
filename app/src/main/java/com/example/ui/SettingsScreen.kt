@@ -32,15 +32,19 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.BuildConfig
 import com.example.R
 import com.example.data.DockEdge
 import com.example.data.FloatChatPreferences
 import com.example.data.OverlayLaunchMode
+import com.example.data.appCheckDiagnostics
 import com.example.ui.theme.ThemePreference
 import kotlin.math.roundToInt
 
@@ -267,6 +271,7 @@ fun SettingsScreen(
             }
 
             item {
+                val diagnostics by appCheckDiagnostics.collectAsStateWithLifecycle()
                 Card(
                     shape = MaterialTheme.shapes.large,
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
@@ -293,6 +298,18 @@ fun SettingsScreen(
                                 text = stringResource(R.string.settings_about_distribution_desc),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Text(
+                                text = stringResource(R.string.settings_app_version_label),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.primary,
+                            )
+                            Text(
+                                text = "${diagnostics.toSummaryTag()} (build ${BuildConfig.VERSION_CODE})",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.testTag("settings_app_check_diagnostics"),
                             )
                         }
                     }

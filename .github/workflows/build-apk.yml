@@ -64,6 +64,15 @@ jobs:
               exit 1
             fi
           fi
+          if [ -f app/src/main/res/values/firebase_applet_config.xml ]; then
+            if grep -q "recaptcha_site_key" app/src/main/res/values/firebase_applet_config.xml; then
+              echo "Found recaptcha_site_key in firebase_applet_config.xml."
+            else
+              echo "::warning::firebase_applet_config.xml exists but does not contain recaptcha_site_key."
+            fi
+          else
+            echo "::warning::app/src/main/res/values/firebase_applet_config.xml is missing!"
+          fi
 
       - name: Build Debug APK
         run: |
@@ -87,9 +96,9 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: FloatChat Latest APK (v1.2)
+          name: FloatChat Latest APK (v1.3)
           body: |
-            Install **FloatChat.apk** (v1.2, commit `${{ github.sha }}`) on your Android phone or tablet to use the floating Gemini glassmorphism overlay assistant.
+            Install **FloatChat.apk** (v1.3, commit `${{ github.sha }}`) on your Android phone or tablet to use the floating Gemini glassmorphism overlay assistant.
 
             1. Uninstall any older version of FloatChat first if needed.
             2. Download `FloatChat.apk` below.

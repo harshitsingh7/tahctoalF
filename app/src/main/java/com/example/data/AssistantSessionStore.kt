@@ -267,8 +267,13 @@ object AssistantSessionStore {
                 throw e
             } catch (e: Exception) {
                 Log.e(TAG, "Gemini request failed", e)
-                val friendlyMessage = e.localizedMessage?.takeIf { it.isNotBlank() }
+                val baseMessage = e.localizedMessage?.takeIf { it.isNotBlank() }
                     ?: "Could not reach Gemini right now. Please try again."
+                val friendlyMessage = if ("app check" in baseMessage.lowercase()) {
+                    "$baseMessage\n[${appCheckDiagnostics.value.toSummaryTag()}]"
+                } else {
+                    baseMessage
+                }
                 _state.value = _state.value.copy(
                     isGenerating = false,
                     streamingText = "",

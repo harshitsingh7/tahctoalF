@@ -85,6 +85,7 @@
     <string name="settings_open_overlay_settings">System overlay settings</string>
     <string name="settings_about_distribution">About APK &amp; Web Install</string>
     <string name="settings_about_distribution_desc">FloatChat is a native Android app so it can render system overlays and read the screen with your consent. Web PWA browsers cannot grant Android overlay permissions.</string>
+    <string name="settings_app_version_label">Version &amp; App Check</string>
 
     <!-- Foreground Notifications -->
     <string name="notif_channel_name">FloatChat Overlay &amp; Screen Reading</string>

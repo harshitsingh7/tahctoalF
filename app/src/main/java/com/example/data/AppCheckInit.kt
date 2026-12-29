@@ -8,6 +8,9 @@ import com.google.firebase.FirebaseApp
 import com.google.firebase.appcheck.FirebaseAppCheck
 import com.google.firebase.appcheck.debug.DebugAppCheckProviderFactory
 import com.google.firebase.appcheck.recaptcha.RecaptchaAppCheckProviderFactory
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 
 private const val TAG = "AppCheckInit"
 
@@ -18,6 +21,18 @@ private const val DEBUG_SECRET_KEY = "com.google.firebase.appcheck.debug.DEBUG_S
 private const val RECAPTCHA_SITE_KEY_RES = "recaptcha_site_key"
 private const val APPCHECK_META_PREFS = "floatchat_appcheck_meta"
 private const val KEY_HAS_HARNESS_DEBUG_TOKEN = "has_harness_debug_token"
+
+data class AppCheckDiagnostics(
+    val providerMode: String = "Not configured",
+    val hasRecaptchaKey: Boolean = false,
+    val statusDetail: String = "Pending",
+) {
+    fun toSummaryTag(): String =
+        "v${BuildConfig.VERSION_NAME} · mode=$providerMode · key=${if (hasRecaptchaKey) "yes" else "no"} · $statusDetail"
+}
+
+private val _appCheckDiagnostics = MutableStateFlow(AppCheckDiagnostics())
+val appCheckDiagnostics: StateFlow<AppCheckDiagnostics> = _appCheckDiagnostics.asStateFlow()
 
 @Volatile
 private var appCheckConfigured: Boolean = false
@@ -45,27 +60,70 @@ fun ensureFirebaseInitialized(context: Context): Boolean {
     }
 }
 
-private fun installRecaptchaAppCheck(context: Context): Boolean {
+private fun hasValidRecaptchaKey(context: Context): String? {
     val resId = context.resources.getIdentifier(RECAPTCHA_SITE_KEY_RES, "string", context.packageName)
-    if (resId == 0) {
-        Log.e(TAG, "recaptcha_site_key string resource not found in package.")
-        return false
+    if (resId == 0) return null
+    return context.getString(resId).takeIf { it.isNotBlank() }
+}
+
+private fun probeAppCheckToken(providerMode: String, hasKey: Boolean) {
+    runCatching {
+        FirebaseAppCheck.getInstance().getAppCheckToken(false)
+            .addOnSuccessListener {
+                _appCheckDiagnostics.value = AppCheckDiagnostics(
+                    providerMode = providerMode,
+                    hasRecaptchaKey = hasKey,
+                    statusDetail = "token OK",
+                )
+            }
+            .addOnFailureListener { error ->
+                val detail = error.localizedMessage?.takeIf { it.isNotBlank() }
+                    ?: error.javaClass.simpleName
+                Log.e(TAG, "App Check token probe failed ($providerMode): $detail", error)
+                _appCheckDiagnostics.value = AppCheckDiagnostics(
+                    providerMode = providerMode,
+                    hasRecaptchaKey = hasKey,
+                    statusDetail = detail,
+                )
+            }
+    }.onFailure { error ->
+        val detail = error.localizedMessage ?: error.javaClass.simpleName
+        _appCheckDiagnostics.value = AppCheckDiagnostics(
+            providerMode = providerMode,
+            hasRecaptchaKey = hasKey,
+            statusDetail = detail,
+        )
     }
-    val siteKey = context.getString(resId)
-    if (siteKey.isBlank()) {
-        Log.e(TAG, "recaptcha_site_key resource string is blank.")
+}
+
+private fun installRecaptchaAppCheck(context: Context): Boolean {
+    val siteKey = hasValidRecaptchaKey(context)
+    if (siteKey == null) {
+        Log.e(TAG, "recaptcha_site_key resource missing or blank.")
         return false
     }
     FirebaseAppCheck.getInstance().installAppCheckProviderFactory(
         RecaptchaAppCheckProviderFactory.getInstance(siteKey)
     )
     Log.d(TAG, "RecaptchaAppCheckProviderFactory installed.")
+    _appCheckDiagnostics.value = AppCheckDiagnostics(
+        providerMode = "reCAPTCHA",
+        hasRecaptchaKey = true,
+        statusDetail = "checking token…",
+    )
+    probeAppCheckToken("reCAPTCHA", true)
     return true
 }
 
 fun configureAppCheck(context: Context, intent: Intent?) {
+    val keyPresent = hasValidRecaptchaKey(context) != null
     try {
         if (!ensureFirebaseInitialized(context)) {
+            _appCheckDiagnostics.value = AppCheckDiagnostics(
+                providerMode = "Not configured",
+                hasRecaptchaKey = keyPresent,
+                statusDetail = "FirebaseApp missing (google-services.json)",
+            )
             return
         }
 
@@ -100,6 +158,12 @@ fun configureAppCheck(context: Context, intent: Intent?) {
                     DebugAppCheckProviderFactory.getInstance()
                 )
                 Log.d(TAG, "DebugAppCheckProviderFactory installed.")
+                _appCheckDiagnostics.value = AppCheckDiagnostics(
+                    providerMode = "Debug token",
+                    hasRecaptchaKey = keyPresent,
+                    statusDetail = "checking token…",
+                )
+                probeAppCheckToken("Debug token", keyPresent)
             } else {
                 // On physical devices running a sideloaded debug APK with no harness debug token,
                 // DebugAppCheckProviderFactory generates an unregistered secret that fails attestation.
@@ -110,6 +174,12 @@ fun configureAppCheck(context: Context, intent: Intent?) {
                         DebugAppCheckProviderFactory.getInstance()
                     )
                     Log.w(TAG, "Fell back to DebugAppCheckProviderFactory because recaptcha_site_key is unavailable.")
+                    _appCheckDiagnostics.value = AppCheckDiagnostics(
+                        providerMode = "Debug fallback",
+                        hasRecaptchaKey = false,
+                        statusDetail = "recaptcha_site_key missing",
+                    )
+                    probeAppCheckToken("Debug fallback", false)
                 }
             }
             appCheckConfigured = true
@@ -120,5 +190,10 @@ fun configureAppCheck(context: Context, intent: Intent?) {
         }
     } catch (e: Exception) {
         Log.e(TAG, "Failed to initialize Firebase App Check", e)
+        _appCheckDiagnostics.value = AppCheckDiagnostics(
+            providerMode = "Error",
+            hasRecaptchaKey = keyPresent,
+            statusDetail = e.localizedMessage ?: e.javaClass.simpleName,
+        )
     }
 }
