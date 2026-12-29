@@ -85,15 +85,15 @@ jobs:
 
       - name: Publish latest GitHub Release
         uses: softprops/action-gh-release@v2
-        continue-on-error: true
         with:
           tag_name: latest
-          name: FloatChat Latest APK
+          name: FloatChat Latest APK (v1.1)
           body: |
-            Install **FloatChat.apk** on your Android phone to use the floating Gemini glassmorphism overlay assistant.
+            Install **FloatChat.apk** (v1.1, commit `${{ github.sha }}`) on your Android phone or tablet to use the floating Gemini glassmorphism overlay assistant.
 
-            1. Download `FloatChat.apk` below.
-            2. Open it and allow **Install unknown apps** if prompted.
-            3. Launch FloatChat and enable **Display over other apps** and **Notifications**.
+            1. Uninstall any older version of FloatChat first if needed.
+            2. Download `FloatChat.apk` below.
+            3. Open it and allow **Install unknown apps** if prompted.
+            4. Launch FloatChat and enable **Display over other apps** and **Notifications**.
           files: FloatChat.apk
           make_latest: true
