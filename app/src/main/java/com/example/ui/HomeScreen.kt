@@ -80,6 +80,7 @@ fun HomeScreen(
     sessionState: AssistantSessionState,
     permissions: PermissionStatus,
     onRequestOverlayPermission: () -> Unit,
+    onOpenAppInfo: () -> Unit,
     onRequestNotificationPermission: () -> Unit,
     onToggleOverlay: () -> Unit,
     onReadScreenClick: () -> Unit,
@@ -137,6 +138,9 @@ fun HomeScreen(
                         onAction = onRequestOverlayPermission,
                         testTag = "perm_overlay_button",
                     )
+                    if (!permissions.overlayGranted) {
+                        RestrictedSettingsCard(onOpenAppInfo = onOpenAppInfo)
+                    }
                     PermissionRowCard(
                         icon = Icons.Filled.NotificationsActive,
                         title = stringResource(R.string.perm_notif_title),
@@ -732,6 +736,50 @@ private fun OverlayPreviewCard() {
                         }
                     }
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun RestrictedSettingsCard(onOpenAppInfo: () -> Unit) {
+    Card(
+        shape = MaterialTheme.shapes.large,
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.tertiary.copy(alpha = 0.10f)
+        ),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.tertiary.copy(alpha = 0.45f)),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.restricted_settings_title),
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+            Text(
+                text = stringResource(R.string.restricted_settings_body),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            OutlinedButton(
+                onClick = onOpenAppInfo,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(48.dp)
+                    .testTag("open_app_info_button"),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.tertiary.copy(alpha = 0.6f)),
+            ) {
+                Text(
+                    text = stringResource(R.string.open_app_info_button),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
             }
         }
     }

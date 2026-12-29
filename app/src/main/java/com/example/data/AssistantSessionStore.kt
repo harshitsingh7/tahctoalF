@@ -62,9 +62,16 @@ object AssistantSessionStore {
     private var lastFailedBitmap: Bitmap? = null
     private var lastFailedLabel: String? = null
     private var lastFailedFile: FileAttachment? = null
+    private var appContext: android.content.Context? = null
 
     private val _state = MutableStateFlow(AssistantSessionState())
     val state: StateFlow<AssistantSessionState> = _state.asStateFlow()
+
+    fun bindContext(context: android.content.Context) {
+        val ctx = context.applicationContext
+        appContext = ctx
+        ensureFirebaseInitialized(ctx)
+    }
 
     fun setOverlayRunning(running: Boolean) {
         _state.value = _state.value.copy(isOverlayRunning = running)
@@ -184,6 +191,17 @@ object AssistantSessionStore {
 
         activeJob = scope.launch {
             try {
+                val ctx = appContext
+                if (ctx != null && !ensureFirebaseInitialized(ctx)) {
+                    _state.value = _state.value.copy(
+                        isGenerating = false,
+                        streamingText = "",
+                        errorMessage = "Firebase is not configured in this APK build. Make sure app/google-services.json is included when building the APK.",
+                        lastFailedPrompt = prompt,
+                    )
+                    return@launch
+                }
+
                 val reply = repository.streamReply(
                     history = historySnapshot,
                     userPrompt = prompt,

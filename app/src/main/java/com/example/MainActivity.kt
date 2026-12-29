@@ -95,6 +95,7 @@ class MainActivity : ComponentActivity() {
 
         // STEP 1: Configure Firebase App Check with launch intent before any UI or ViewModels.
         configureAppCheck(this, intent)
+        com.example.data.AssistantSessionStore.bindContext(applicationContext)
 
         // STEP 2: Enable edge-to-edge display and render Compose UI.
         enableEdgeToEdge()
@@ -173,12 +174,24 @@ private fun FloatChatApp(
         }
     }
 
-    val openOverlaySettings = {
+    val openAppInfo = {
         val intent = Intent(
-            Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+            Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
             Uri.parse("package:${context.packageName}"),
         )
         context.startActivity(intent)
+    }
+
+    val openOverlaySettings = {
+        try {
+            val intent = Intent(
+                Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                Uri.parse("package:${context.packageName}"),
+            )
+            context.startActivity(intent)
+        } catch (_: Exception) {
+            openAppInfo()
+        }
     }
 
     val requestNotificationPermission = {
@@ -272,6 +285,7 @@ private fun FloatChatApp(
                             sessionState = sessionState,
                             permissions = permissions,
                             onRequestOverlayPermission = openOverlaySettings,
+                            onOpenAppInfo = openAppInfo,
                             onRequestNotificationPermission = requestNotificationPermission,
                             onToggleOverlay = toggleOverlay,
                             onReadScreenClick = startReadScreen,

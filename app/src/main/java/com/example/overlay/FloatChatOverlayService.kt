@@ -79,6 +79,7 @@ class FloatChatOverlayService : Service() {
 
     override fun onCreate() {
         super.onCreate()
+        AssistantSessionStore.bindContext(applicationContext)
         windowManager = getSystemService(WindowManager::class.java)
         preferencesRepository = PreferencesRepository(applicationContext)
         captureController = ScreenCaptureController(applicationContext) {

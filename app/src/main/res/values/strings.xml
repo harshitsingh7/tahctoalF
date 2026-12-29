@@ -28,6 +28,9 @@
     <string name="grant_button">Allow</string>
     <string name="capture_now_button">Read Screen</string>
     <string name="stop_capture_button">Stop</string>
+    <string name="restricted_settings_title">Seeing a “Restricted” or risk warning?</string>
+    <string name="restricted_settings_body">Android restricts overlay permission for apps installed from an APK outside the Play Store. Tap Open App Info → tap ⋮ (top right) → Allow restricted settings, then return and enable Display over other apps.</string>
+    <string name="open_app_info_button">Open App Info</string>
     <string name="transparency_title">Transparent by design</string>
     <string name="transparency_body">FloatChat uses standard Android overlays and foreground notifications so its activity is always visible to you and the OS. It respects FLAG_SECURE and includes no anti-detection or stealth features.</string>
     <string name="overlay_preview_title">Try the floating bar</string>
