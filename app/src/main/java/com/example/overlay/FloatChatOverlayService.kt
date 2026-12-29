@@ -80,6 +80,9 @@ class FloatChatOverlayService : Service() {
     override fun onCreate() {
         super.onCreate()
         AssistantSessionStore.bindContext(applicationContext)
+        if (!com.example.data.isAppCheckConfigured()) {
+            com.example.data.configureAppCheck(applicationContext, null)
+        }
         windowManager = getSystemService(WindowManager::class.java)
         preferencesRepository = PreferencesRepository(applicationContext)
         captureController = ScreenCaptureController(applicationContext) {
