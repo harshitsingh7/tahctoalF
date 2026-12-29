@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#141834" />
+  <title>FloatChat — Download Android App</title>
+  <style>
+    :root {
+      --blue: #4285f4;
+      --violet: #9b72cb;
+      --rose: #d96570;
+      --bg-1: #0b1024;
+      --bg-2: #1c1638;
+      --bg-3: #2d1832;
+      --text: #f5f6ff;
+      --muted: #c3c9e8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 18%, rgba(66, 133, 244, 0.32), transparent 45%),
+        radial-gradient(circle at 82% 24%, rgba(155, 114, 203, 0.32), transparent 48%),
+        radial-gradient(circle at 52% 88%, rgba(217, 101, 112, 0.28), transparent 48%),
+        linear-gradient(135deg, var(--bg-1), var(--bg-2), var(--bg-3));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .glass-shell {
+      width: 100%;
+      max-width: 520px;
+      padding: 1.6px;
+      border-radius: 30px;
+      background: linear-gradient(135deg, var(--blue), var(--violet), var(--rose));
+      box-shadow: 0 24px 60px rgba(8, 10, 26, 0.65);
+    }
+
+    .glass-card {
+      border-radius: 28.5px;
+      padding: 32px 26px;
+      background: linear-gradient(
+        155deg,
+        rgba(22, 35, 71, 0.84),
+        rgba(40, 31, 74, 0.86),
+        rgba(58, 31, 57, 0.84)
+      );
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 120px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), transparent);
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #e4e9ff;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(197, 163, 255, 0.35);
+      margin-bottom: 18px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 10px rgba(52, 211, 153, 0.85);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      padding: 1.5px;
+      background: linear-gradient(135deg, var(--blue), var(--violet), var(--rose));
+      flex-shrink: 0;
+    }
+
+    .logo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 16.5px;
+      background: rgba(16, 22, 46, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    h1 {
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .subtitle {
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 15px 20px;
+      border-radius: 18px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #ffffff;
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--blue), var(--violet), var(--rose));
+      box-shadow: 0 10px 28px rgba(107, 124, 255, 0.35);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+
+    .secondary-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+      margin-bottom: 24px;
+    }
+
+    .btn-secondary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 12px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .features {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .feature {
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: #e8ecff;
+    }
+
+    .feature strong {
+      color: #ffffff;
+    }
+
+    .steps {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 18px;
+    }
+
+    .steps h2 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .steps ol {
+      padding-left: 18px;
+      display: grid;
+      gap: 7px;
+      font-size: 13.5px;
+      color: #dce2fc;
+      line-height: 1.45;
+    }
+
+    .note {
+      margin-top: 16px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: rgba(195, 201, 232, 0.8);
+    }
+  </style>
+</head>
+<body>
+  <main class="glass-shell">
+    <section class="glass-card">
+      <div class="badge">
+        <span class="dot"></span>
+        <span>Android App • Powered by Gemini</span>
+      </div>
+
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <div class="logo-inner">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2C12.3 7.3 16.7 11.7 22 12C16.7 12.3 12.3 16.7 12 22C11.7 16.7 7.3 12.3 2 12C7.3 11.7 11.7 7.3 12 2Z" fill="#FFFFFF"/>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <h1>FloatChat</h1>
+        </div>
+      </div>
+
+      <p class="subtitle">
+        A transparent floating AI chat bar with Gemini-colored glassmorphism, optional live screen reading with system consent, file uploads, and smart reply suggestions.
+      </p>
+
+      <a
+        class="btn-primary"
+        href="https://github.com/harshitsingh7/tahctoalF/releases/latest/download/FloatChat.apk"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        <span>Download FloatChat APK</span>
+      </a>
+
+      <div class="secondary-actions">
+        <a class="btn-secondary" href="https://github.com/harshitsingh7/tahctoalF/releases">All Releases</a>
+        <a class="btn-secondary" href="https://github.com/harshitsingh7/tahctoalF">GitHub Repo</a>
+      </div>
+
+      <div class="features">
+        <div class="feature"><strong>Floating Glass Bar:</strong> Draggable edge tab that opens into a frosted chat bar and expandable overlay panel.</div>
+        <div class="feature"><strong>Upload Files &amp; Photos:</strong> Attach PDFs, text, code, CSV, JSON, images, or audio directly in chat.</div>
+        <div class="feature"><strong>Transparent by Design:</strong> Uses standard Android overlays, visible foreground notifications, and respects <code>FLAG_SECURE</code>.</div>
+      </div>
+
+      <div class="steps">
+        <h2>How to install on Android</h2>
+        <ol>
+          <li>Tap <strong>Download FloatChat APK</strong> above (if it returns 404, wait ~3 minutes for the GitHub Actions APK build to finish under the <em>Actions</em> tab).</li>
+          <li>Open the downloaded <code>FloatChat.apk</code> and allow <em>Install unknown apps</em> if prompted.</li>
+          <li>Open FloatChat, allow <strong>Display over other apps</strong> and <strong>Notifications</strong>, then tap <strong>Start Floating Overlay</strong>.</li>
+        </ol>
+      </div>
+
+      <p class="note">
+        FloatChat is a native Android app (APK). Browser PWAs cannot display system overlays over other apps or read screen content.
+      </p>
+    </section>
+  </main>
+</body>
+</html>
